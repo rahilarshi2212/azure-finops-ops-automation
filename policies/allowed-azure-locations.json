@@ -1,0 +1,39 @@
+{
+  "properties": {
+    "displayName": "Restrict Azure deployments to approved regions",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Prevents resource deployment outside approved primary and DR regions.",
+    "parameters": {
+      "allowedLocations": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Allowed Azure Locations",
+          "description": "List of approved Azure regions."
+        },
+        "defaultValue": [
+          "centralindia",
+          "southindia",
+          "eastus"
+        ]
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "location",
+            "notIn": "[parameters('allowedLocations')]"
+          },
+          {
+            "field": "location",
+            "notEquals": "global"
+          }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

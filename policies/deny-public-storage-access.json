@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "displayName": "Deny public blob access on Azure Storage Accounts",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces allowBlobPublicAccess=false on all Storage Accounts to prevent accidental data exposure.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Storage/storageAccounts"
+          },
+          {
+            "field": "Microsoft.Storage/storageAccounts/allowBlobPublicAccess",
+            "equals": true
+          }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

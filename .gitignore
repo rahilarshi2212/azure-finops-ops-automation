@@ -1,0 +1,8 @@
+*.log
+*.csv
+*.tmp
+reports/
+.env
+secrets/
+*.tfvars
+*.tfstate
